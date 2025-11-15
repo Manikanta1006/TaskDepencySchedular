@@ -3,16 +3,15 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import Input from './Components/Inputs/Input'
+import Result from './Components/Result/Result'
 
 function App() {
- 
+
   return (
-    <>
-      <h1 className="heading">
-        Topological order
-      </h1>
-      <Input/>
-    </>
+    <div className='outer'>
+      <Input />
+      <Result />
+    </div>
   )
 }
 

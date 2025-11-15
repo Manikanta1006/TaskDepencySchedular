@@ -1,38 +1,41 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
-export const getTopoOrder = createAsyncThunk(
+export const getalltopos = createAsyncThunk(
   "topo/getTopoOrder",
-  async (graphData) => {
-    const res = await axios.post("http://localhost:5000/topological-sort", graphData);
+  async () => {
+     const res = await axios.get("http://localhost:5000/api/result/getresult");
     return res.data;
   }
 );
 
-const topoSlice = createSlice({
-  name: "topo",
+const resultSlice = createSlice({
+  name: "Res",
   initialState: {
-    order: [],
+    Result: [],
     loading: false,
     error: null,
   },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(getTopoOrder.pending, (state) => {
+      .addCase(getalltopos.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getTopoOrder.fulfilled, (state, action) => {
+      .addCase(getalltopos.fulfilled, (state, action) => {
         state.loading = false;
-        state.order = action.payload.order;
+
+        console.log(action.payload,"aaaaaaaa")
+        
+        state.Result = action.payload
       })
-      .addCase(getTopoOrder.rejected, (state, action) => {
+      .addCase(getalltopos.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
   },
 });
 
-const toposliceReducer = topoSlice.reducer
-export default toposliceReducer
+const reusltReducer = resultSlice.reducer
+export default reusltReducer

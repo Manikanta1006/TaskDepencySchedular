@@ -1,1 +1,7 @@
- 
+ .outer{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-top: 3vw;
+    
+ }
